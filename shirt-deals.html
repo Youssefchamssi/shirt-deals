@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshShirtDeals — Daily Drops. Curated.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ed;
+    --surface: #ffffff;
+    --surface2: #f0ece5;
+    --text: #1a1a18;
+    --muted: #6b6860;
+    --border: #e2ddd6;
+    --accent: #e8470a;
+    --accent2: #ff5a1a;
+    --badge-limited: #16a34a;
+    --badge-last: #dc2626;
+    --badge-new: #7c3aed;
+    --badge-featured: #d97706;
+    --badge-hot: #e8470a;
+  }
+  .dark {
+    --bg: #111110;
+    --surface: #1c1c1a;
+    --surface2: #252522;
+    --text: #f0ede8;
+    --muted: #9a968f;
+    --border: #2e2e2b;
+    --accent: #ff5a1a;
+    --accent2: #ff7040;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 2rem;
+    height: 52px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 700; font-size: 15px; color: var(--text);
+    text-decoration: none; white-space: nowrap;
+  }
+  .logo-flame { font-size: 18px; }
+  .nav-links {
+    display: flex; gap: 0; list-style: none; flex: 1;
+  }
+  .nav-links a {
+    display: block; padding: 6px 12px;
+    font-size: 13px; color: var(--muted);
+    text-decoration: none; border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface2); }
+  .nav-search {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px;
+    font-size: 13px; color: var(--muted);
+    cursor: pointer; min-width: 200px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .theme-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px;
+    cursor: pointer; color: var(--muted); font-size: 16px;
+    transition: all 0.2s;
+  }
+  .theme-btn:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem 2rem;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 120px);
+    line-height: 0.9; letter-spacing: 0.02em;
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+  }
+  .hero-sub {
+    font-size: 14px; color: var(--muted); margin-top: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 2rem;
+    margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .stat {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--muted);
+  }
+  .stat strong { color: var(--text); }
+  .stat-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); display: inline-block;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .timer {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent); font-weight: 600;
+  }
+
+  /* FILTERS */
+  .filters-wrap {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0 2rem;
+    position: sticky; top: 52px; z-index: 90;
+  }
+  .filters {
+    display: flex; align-items: center; gap: 4px;
+    overflow-x: auto; padding: 10px 0;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    white-space: nowrap;
+    padding: 5px 14px; border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    font-size: 12px; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .filter-btn:hover { color: var(--text); border-color: var(--text); }
+  .filter-btn.active {
+    background: var(--accent); border-color: var(--accent);
+    color: #fff;
+  }
+  .filter-arrow {
+    font-size: 9px; opacity: 0.6;
+  }
+  .filter-sep { flex: 1; }
+  .sort-select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; color: var(--muted);
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 10px;
+    cursor: pointer;
+  }
+
+  /* GRID */
+  .deals-wrap { padding: 1.5rem 2rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card.expired { opacity: 0.7; }
+  .card-img {
+    position: relative; aspect-ratio: 4/3;
+    overflow: hidden; background: var(--surface2);
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .card:hover .card-img img { transform: scale(1.04); }
+  .card-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--surface2) 0%, var(--border) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; opacity: 0.4;
+  }
+  .badges {
+    position: absolute; top: 8px; left: 8px;
+    display: flex; gap: 4px; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 3px 7px;
+    border-radius: 100px; white-space: nowrap;
+  }
+  .badge-limited { background: #dcfce7; color: #15803d; }
+  .dark .badge-limited { background: #14532d; color: #86efac; }
+  .badge-last { background: #fee2e2; color: #dc2626; }
+  .dark .badge-last { background: #7f1d1d; color: #fca5a5; }
+  .badge-new { background: #ede9fe; color: #6d28d9; }
+  .dark .badge-new { background: #4c1d95; color: #c4b5fd; }
+  .badge-featured { background: #fef3c7; color: #b45309; }
+  .dark .badge-featured { background: #78350f; color: #fde68a; }
+  .badge-hot { background: #fff7ed; color: #c2410c; }
+  .dark .badge-hot { background: #7c2d12; color: #fdba74; }
+  .badge-store {
+    background: var(--surface); color: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 9px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 3px 7px; border-radius: 100px;
+  }
+  .expired-ribbon {
+    position: absolute; top: 14px; right: -22px;
+    background: #dc2626; color: #fff;
+    font-size: 8px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 28px;
+    transform: rotate(35deg);
+  }
+  .share-btn {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--muted); font-size: 13px;
+    transition: color 0.2s;
+  }
+  .share-btn:hover { color: var(--text); }
+
+  /* CARD BODY */
+  .card-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .card-store { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .card-title { font-weight: 600; font-size: 14px; line-height: 1.3; }
+  .card-artist { font-size: 11px; color: var(--muted); }
+  .price-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .price-new {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; font-weight: 600; color: var(--accent);
+  }
+  .price-old {
+    font-size: 12px; color: var(--muted); text-decoration: line-through;
+  }
+  .price-save {
+    margin-left: auto;
+    background: #dcfce7; color: #15803d;
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 100px;
+  }
+  .dark .price-save { background: #14532d; color: #86efac; }
+  .expired-tag {
+    font-size: 10px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.06em; font-weight: 600;
+  }
+  .sizes {
+    display: flex; gap: 4px; flex-wrap: wrap;
+  }
+  .size {
+    font-size: 10px; padding: 2px 7px; border-radius: 5px;
+    border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .size:hover { border-color: var(--accent); color: var(--accent); }
+  .countdown {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--muted);
+  }
+  .countdown-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 600; color: var(--text);
+    background: var(--surface2); padding: 2px 7px; border-radius: 5px;
+  }
+  .deal-btn {
+    width: 100%; padding: 9px;
+    background: var(--accent);
+    border: none; border-radius: 9px;
+    color: #fff; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.04em; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: auto;
+  }
+  .deal-btn:hover { background: var(--accent2); }
+  .deal-btn:active { transform: scale(0.98); }
+  .deal-btn.ended {
+    background: var(--surface2); color: var(--muted); cursor: default;
+  }
+  .deal-btn.ended:hover { background: var(--surface2); }
+  .clicks { font-size: 10px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+
+  /* FEATURED (wide card) */
+  .card.wide {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+  .card.wide .card-img {
+    width: 55%; aspect-ratio: auto;
+    flex-shrink: 0;
+  }
+  .card.wide .card-body { padding: 20px; justify-content: center; }
+  .card.wide .card-title { font-size: 18px; }
+  .card.wide .price-new { font-size: 24px; }
+
+  @media (max-width: 640px) {
+    .card.wide { grid-column: span 1; flex-direction: column; }
+    .card.wide .card-img { width: 100%; aspect-ratio: 4/3; }
+  }
+
+  /* MOBILE NAV */
+  .hamburger {
+    display: none;
+    background: none; border: none;
+    cursor: pointer; padding: 6px;
+    color: var(--text); font-size: 20px;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 52px; left: 0; right: 0; bottom: 0;
+    background: var(--surface);
+    z-index: 200; flex-direction: column;
+    padding: 1.5rem 2rem; gap: 4px;
+    border-top: 1px solid var(--border);
+    overflow-y: auto;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    display: block; padding: 12px 16px;
+    font-size: 16px; font-weight: 500; color: var(--text);
+    text-decoration: none; border-radius: 10px;
+    transition: background 0.2s;
+  }
+  .mobile-menu a:hover { background: var(--surface2); }
+  .mobile-search {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 16px;
+    font-size: 14px; color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .mobile-menu-divider {
+    height: 1px; background: var(--border);
+    margin: 8px 0;
+  }
+
+  /* EMAIL SECTION */
+  .email-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .email-left h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .email-left p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .email-left p span { font-size: 11px; color: var(--accent); font-weight: 600; }
+  .email-form { display: flex; gap: 8px; }
+  .email-input {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 16px;
+    font-size: 13px; color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    width: 240px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-input:focus { border-color: var(--accent); }
+  .email-btn {
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 9px;
+    padding: 9px 18px; font-weight: 700;
+    font-size: 12px; letter-spacing: 0.05em;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .email-btn:hover { background: var(--accent2); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem; max-width: 1200px; margin: 0 auto;
+  }
+  .footer-brand { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .footer-col a { display: block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--text); }
+  .footer-social { display: flex; gap: 8px; margin-top: 8px; }
+  .social-btn {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 14px; cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .social-btn:hover { color: var(--text); border-color: var(--text); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding: 1rem 2rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--muted); flex-wrap: wrap; gap: 8px;
+  }
+
+  /* ─── RESPONSIVE BREAKPOINTS ─── */
+
+  /* Tablet (≤900px) */
+  @media (max-width: 900px) {
+    .nav-search { min-width: 140px; }
+    .nav-links li:nth-child(n+4) { display: none; }
+  }
+
+  /* Mobile (≤768px) */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; gap: 1rem; }
+    .nav-links { display: none; }
+    .nav-search { display: none; }
+    .hamburger { display: block; }
+    .nav-right { gap: 6px; }
+
+    .hero { padding: 2.5rem 1rem 1.5rem; }
+
+    .filters-wrap { padding: 0 1rem; top: 52px; }
+
+    .deals-wrap { padding: 1rem; }
+    .deals-grid { gap: 12px; }
+
+    footer {
+      grid-template-columns: 1fr 1fr;
+      padding: 1.5rem 1rem;
+      gap: 1.5rem;
+    }
+    .footer-bottom { padding: 1rem; }
+
+    .email-section {
+      flex-direction: column; align-items: flex-start;
+      padding: 1.5rem 1rem;
+    }
+    .email-form { width: 100%; }
+    .email-input { flex: 1; width: auto; min-width: 0; }
+  }
+
+  /* Small mobile (≤480px) */
+  @media (max-width: 480px) {
+    .hero-title { font-size: clamp(56px, 14vw, 80px); }
+    .hero-stats { gap: 1rem; }
+
+    .deals-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .card-body { padding: 10px; gap: 6px; }
+    .card-title { font-size: 12px; }
+    .card-artist { font-size: 10px; }
+    .price-new { font-size: 15px; }
+    .sizes { display: none; }
+    .deal-btn { font-size: 11px; padding: 8px 6px; }
+    .clicks { display: none; }
+
+    footer {
+      grid-template-columns: 1fr;
+      padding: 1.5rem 1rem;
+    }
+
+    .email-form { flex-direction: column; }
+    .email-btn { width: 100%; padding: 12px; font-size: 13px; }
+  }
+
+  /* Very small (≤360px) */
+  @media (max-width: 360px) {
+    nav { padding: 0 0.75rem; }
+    .logo span:last-child { display: none; }
+    .deals-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-flame">🔥</span>
+    FreshShirtDeals
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Today</a></li>
+    <li><a href="#">All Deals</a></li>
+    <li><a href="#">Writing</a></li>
+    <li><a href="#">Submit</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search">🔍 Search shirts, designers…</div>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu" id="hamburgerBtn">☰</button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-search">🔍 Search shirts, designers…</div>
+  <a href="#" onclick="toggleMenu()">Today</a>
+  <a href="#" onclick="toggleMenu()">All Deals</a>
+  <a href="#" onclick="toggleMenu()">Writing</a>
+  <a href="#" onclick="toggleMenu()">Submit</a>
+  <a href="#" onclick="toggleMenu()">About</a>
+  <div class="mobile-menu-divider"></div>
+  <a href="#" onclick="toggleMenu()">🏪 TeeFury</a>
+  <a href="#" onclick="toggleMenu()">🏪 Qwertee</a>
+  <a href="#" onclick="toggleMenu()">🏪 Shirt.Woot</a>
+  <a href="#" onclick="toggleMenu()">🏪 DesignByHumans</a>
+  <a href="#" onclick="toggleMenu()">🏪 NeatoShop</a>
+  <a href="#" onclick="toggleMenu()">🏪 Redbubble</a>
+</div>
+
+<section class="hero">
+  <p class="hero-eyebrow">Daily Drops &nbsp;·&nbsp; Curated</p>
+  <h1 class="hero-title">SHIRT DEALS <span>🔥</span></h1>
+  <p class="hero-sub">Curated daily. Limited time. Never miss a drop.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-dot"></span>
+      <strong id="activeDeals">11</strong> active deals
+    </div>
+    <div class="stat">
+      ⏳ Resets in <span class="timer" id="countdown">--:--:--</span>
+    </div>
+    <div class="stat">
+      🏪 <strong>6</strong> stores tracked
+    </div>
+  </div>
+</section>
+
+<div class="filters-wrap">
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterBy('all', this)">All Deals</button>
+    <button class="filter-btn" onclick="filterBy('teefury', this)">TeeFury <span class="filter-arrow">▾</span></button>
+    <button class="filter-btn" onclick="filterBy('qwertee', this)">Qwertee <span class="filter-arrow">▾</span></button>
+    <button class="filter-btn" onclick="filterBy('shirtwoot', this)">Shirt.Woot <span class="filter-arrow">▾</span></button>
+    <button class="filter-btn" onclick="filterBy('designbyhumans', this)">DesignByHumans <span class="filter-arrow">▾</span></button>
+    <button class="filter-btn" onclick="filterBy('neatoshop', this)">NeatoShop <span class="filter-arrow">▾</span></button>
+    <button class="filter-btn" onclick="filterBy('redbubble', this)">Redbubble <span class="filter-arrow">▾</span></button>
+    <div class="filter-sep"></div>
+    <select class="sort-select">
+      <option>Ending Soon</option>
+      <option>Newest</option>
+      <option>Lowest Price</option>
+      <option>Biggest Discount</option>
+    </select>
+  </div>
+</div>
+
+<div class="deals-wrap">
+  <div class="deals-grid" id="dealsGrid">
+
+    <!-- Card 1 -->
+    <div class="card" data-store="teefury">
+      <div class="card-img">
+        <div class="card-img-placeholder">⏱</div>
+        <div class="badges">
+          <span class="badge badge-limited">Limited</span>
+          <span class="badge badge-store">TeeFury</span>
+          <span class="badge badge-last">Last Chance</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">TeeFury</div>
+        <div class="card-title">Lo-Fi Study Dragon</div>
+        <div class="card-artist">by Beats & Scales</div>
+        <div class="price-row">
+          <span class="price-new">€8.00</span>
+          <span class="price-old">€26.00</span>
+          <span class="price-save">SAVE 69%</span>
+        </div>
+        <div class="expired-tag">⚠ Deal Expired</div>
+        <div class="sizes">
+          <span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">2XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 521 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card" data-store="qwertee">
+      <div class="card-img">
+        <div class="card-img-placeholder">🦈</div>
+        <div class="badges">
+          <span class="badge badge-store">Qwertee</span>
+          <span class="badge badge-last">Last Chance</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">Qwertee</div>
+        <div class="card-title">Synthwave Shark</div>
+        <div class="card-artist">by Neon Abstract</div>
+        <div class="price-row">
+          <span class="price-new">$11.00</span>
+          <span class="price-old">$25.00</span>
+          <span class="price-save">SAVE 56%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time" id="t2">02 : 21 : 00</span>
+        </div>
+        <div class="sizes">
+          <span class="size">XS</span><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">2XL</span><span class="size">3XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 1,264 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card" data-store="shirtwoot">
+      <div class="card-img">
+        <div class="card-img-placeholder">🌵</div>
+        <div class="badges">
+          <span class="badge badge-limited">Limited</span>
+          <span class="badge badge-store">Shirt.Woot</span>
+          <span class="badge badge-last">Last Chance</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">Shirt.Woot</div>
+        <div class="card-title">Vaporwave Pizza</div>
+        <div class="card-artist">by Retro Wave Co</div>
+        <div class="price-row">
+          <span class="price-new">€9.00</span>
+          <span class="price-old">€29.00</span>
+          <span class="price-save">SAVE 69%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time">05 : 21 : 60</span>
+        </div>
+        <div class="sizes">
+          <span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 88 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card" data-store="shirtwoot">
+      <div class="card-img">
+        <div class="card-img-placeholder">🔧</div>
+        <div class="badges">
+          <span class="badge badge-store">Shirt.Woot</span>
+          <span class="badge badge-hot">Hot</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">Shirt.Woot</div>
+        <div class="card-title">404 Brain Not Found</div>
+        <div class="card-artist">by Devs Anonymous</div>
+        <div class="price-row">
+          <span class="price-new">$9.00</span>
+          <span class="price-old">$29.00</span>
+          <span class="price-save">SAVE 69%</span>
+        </div>
+        <div class="expired-tag">⚠ Deal Expired</div>
+        <div class="sizes">
+          <span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">2XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 775 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card 5 (TeeFury HOT) -->
+    <div class="card" data-store="teefury">
+      <div class="card-img">
+        <div class="card-img-placeholder">🤖</div>
+        <div class="badges">
+          <span class="badge badge-store">TeeFury</span>
+          <span class="badge badge-hot">Hot</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">TeeFury</div>
+        <div class="card-title">Cyber Samurai</div>
+        <div class="card-artist">by Yubo Mori</div>
+        <div class="price-row">
+          <span class="price-new">$11.00</span>
+          <span class="price-old">$25.00</span>
+          <span class="price-save">SAVE 56%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time">13 : 21 : 00</span>
+        </div>
+        <div class="sizes">
+          <span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">2XL</span><span class="size">3XL</span><span class="size">4XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 387 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card" data-store="neatoshop">
+      <div class="card-img">
+        <div class="card-img-placeholder">☕</div>
+        <div class="badges">
+          <span class="badge badge-new">New</span>
+          <span class="badge badge-store">NeatoShop</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">NeatoShop</div>
+        <div class="card-title">Witch's Brew Coffee</div>
+        <div class="card-artist">by Hex & Foam</div>
+        <div class="price-row">
+          <span class="price-new">$18.00</span>
+          <span class="price-old">$28.00</span>
+          <span class="price-save">SAVE 36%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time">17 : 21 : 00</span>
+        </div>
+        <div class="sizes">
+          <span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 250+ clicks today</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EMAIL SIGNUP -->
+<div style="padding: 0 2rem;">
+  <div class="email-section">
+    <div class="email-left">
+      <h3>🔔 Never miss a deal</h3>
+      <p>Tomorrow's drops in your inbox. No spam. Unsubscribe anytime. <br><span>Join 4,200+ deal hunters</span></p>
+    </div>
+    <div class="email-form">
+      <input class="email-input" type="email" placeholder="you@inbox.com">
+      <button class="email-btn">ALERT ME</button>
+    </div>
+  </div>
+</div>
+
+<!-- MORE DEALS (second row) -->
+<div class="deals-wrap">
+  <div class="deals-grid" id="dealsGrid2">
+
+    <!-- Wide featured card -->
+    <div class="card wide" data-store="shirtwoot">
+      <div class="card-img">
+        <div class="card-img-placeholder" style="font-size:64px;">🚀</div>
+        <div class="badges">
+          <span class="badge badge-store">Shirt.Woot</span>
+          <span class="badge badge-featured">Featured</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-store">Shirt.Woot</div>
+        <div class="card-title">Space Corgi Astronaut</div>
+        <div class="card-artist">by Nova Pop</div>
+        <div class="price-row">
+          <span class="price-new">$10.00</span>
+          <span class="price-old">$22.00</span>
+          <span class="price-save">SAVE 55%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time">21 : 21 : 00</span>
+        </div>
+        <div class="sizes" style="margin-top:4px;">
+          <span class="size">XS</span><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">2XL</span><span class="size">3XL</span>
+        </div>
+        <button class="deal-btn" style="margin-top:12px;">🛒 GET THIS DEAL →</button>
+        <div class="clicks" style="margin-top:6px;">👁 1,547 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Regular card -->
+    <div class="card" data-store="designbyhumans">
+      <div class="card-img">
+        <div class="card-img-placeholder">👻</div>
+        <div class="badges">
+          <span class="badge badge-store">DesignByHumans</span>
+          <span class="badge badge-new">New</span>
+          <span class="badge badge-featured">Featured</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">DesignByHumans</div>
+        <div class="card-title">Retro Cassette Ghost</div>
+        <div class="card-artist">by Static Soul</div>
+        <div class="price-row">
+          <span class="price-new">$24.00</span>
+          <span class="price-old">$40.00</span>
+          <span class="price-save">SAVE 40%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time">30 : 21 : 00</span>
+        </div>
+        <div class="sizes">
+          <span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 501 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card Ramen -->
+    <div class="card" data-store="redbubble">
+      <div class="card-img">
+        <div class="card-img-placeholder">🍜</div>
+        <div class="badges">
+          <span class="badge badge-store">Redbubble</span>
+          <span class="badge badge-new">New</span>
+          <span class="badge badge-featured">Extended</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">Redbubble</div>
+        <div class="card-title">Ramen Samurai</div>
+        <div class="card-artist">by Broth Baron</div>
+        <div class="price-row">
+          <span class="price-new">$22.00</span>
+          <span class="price-old">$35.00</span>
+          <span class="price-save">SAVE 37%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time">34 : 48 : 33</span>
+        </div>
+        <div class="sizes">
+          <span class="size">XS</span><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">2XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 180 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card Celestial -->
+    <div class="card" data-store="designbyhumans">
+      <div class="card-img">
+        <div class="card-img-placeholder">🐻</div>
+        <div class="badges">
+          <span class="badge badge-store">DesignByHumans</span>
+          <span class="badge badge-featured">Extended</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">DesignByHumans</div>
+        <div class="card-title">Celestial Bear</div>
+        <div class="card-artist">by Uma Minor Studio</div>
+        <div class="price-row">
+          <span class="price-new">$26.00</span>
+          <span class="price-old">$45.00</span>
+          <span class="price-save">SAVE 42%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time">47 : 21 : 00</span>
+        </div>
+        <div class="sizes">
+          <span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span><span class="size">2XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 152 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card Punk Frog -->
+    <div class="card" data-store="teefury">
+      <div class="card-img">
+        <div class="card-img-placeholder">🐸</div>
+        <div class="badges">
+          <span class="badge badge-store">TeeFury</span>
+          <span class="badge badge-new">New</span>
+        </div>
+        <button class="share-btn">↗</button>
+      </div>
+      <div class="card-body">
+        <div class="card-store">TeeFury</div>
+        <div class="card-title">Punk Rock Frog</div>
+        <div class="card-artist">by Toxic Pond</div>
+        <div class="price-row">
+          <span class="price-new">$16.00</span>
+          <span class="price-old">$28.00</span>
+          <span class="price-save">SAVE 43%</span>
+        </div>
+        <div class="countdown">
+          ⏰ <span class="countdown-time">38 : 48 : 33</span>
+        </div>
+        <div class="sizes">
+          <span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span>
+        </div>
+        <button class="deal-btn">🛒 GET THIS DEAL →</button>
+        <div class="clicks">👁 195 clicks today</div>
+      </div>
+    </div>
+
+    <!-- Card expired -->
+    <div class="card expired" data-store="teefury">
+      <div class="card-img">
+        <div class="card-img-placeholder">🐱</div>
+        <div class="badges">
+          <span class="badge badge-store">TeeFury</span>
+        </div>
+        <div class="expired-ribbon">EXPIRED</div>
+      </div>
+      <div class="card-body">
+        <div class="card-store">TeeFury</div>
+        <div class="card-title">Glitch Cat</div>
+        <div class="card-artist">by 404.exe</div>
+        <div class="price-row">
+          <span class="price-new">$12.00</span>
+          <span class="price-old">$25.00</span>
+          <span class="price-save">SAVE 52%</span>
+        </div>
+        <div class="expired-tag">⚠ Deal Expired</div>
+        <button class="deal-btn ended">✕ DEAL ENDED</button>
+        <div class="clicks">👁 1,086 clicks today</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div>
+    <a href="#" class="logo" style="font-size:14px;">🔥 FreshShirtDeals</a>
+    <p class="footer-brand">The internet's freshest daily curation of limited-edition tee deals. Hand-picked, never auto-generated.</p>
+    <div class="footer-social">
+      <a class="social-btn" href="#">𝕏</a>
+      <a class="social-btn" href="#">ig</a>
+      <a class="social-btn" href="#">📧</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Site</h4>
+    <a href="#">About</a>
+    <a href="#">Submit a Deal</a>
+    <a href="#">All Deals</a>
+  </div>
+  <div class="footer-col">
+    <h4>Legal</h4>
+    <a href="#">Affiliate Disclosure</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+  </div>
+  <div class="footer-col">
+    <h4>Follow the Drops</h4>
+    <a href="#">Twitter / X</a>
+    <a href="#">Instagram</a>
+    <a href="#">Newsletter</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 FreshShirtDeals — Deals reset daily at midnight UTC.</span>
+  <span>This site contains affiliate links. We may earn a commission on purchases.</span>
+</div>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    const isOpen = menu.classList.toggle('open');
+    btn.textContent = isOpen ? '✕' : '☰';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  // Close menu on outside click
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
+      menu.classList.remove('open');
+      btn.textContent = '☰';
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Theme toggle
+  function toggleTheme() {
+    document.body.classList.toggle('dark');
+    const btn = document.querySelector('.theme-btn');
+    btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  }
+
+  // Countdown to midnight UTC
+  function updateCountdown() {
+    const now = new Date();
+    const midnight = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+    const diff = midnight - now;
+    const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Filter
+  function filterBy(store, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      if (store === 'all' || card.dataset.store === store) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Card entrance animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = e.target.classList.contains('expired') ? 'none' : 'translateY(0)';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card').forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(16px)';
+    card.style.transition = `opacity 0.4s ease ${i * 0.06}s, transform 0.4s ease ${i * 0.06}s`;
+    observer.observe(card);
+  });
+</script>
+</body>
+</html>
